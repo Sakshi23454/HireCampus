@@ -1,0 +1,5 @@
+import type { Role } from './common.types'
+export interface AdminAnalytics { totalColleges: number; totalCompanies: number; approvedCompanies: number; pendingCompanies: number; totalStudents: number; totalJobs: number; totalApplications: number; placedStudents: number }
+export interface College { id: number; name: string; email: string; address: string; city: string; state: string; phone: string; establishedYear: number; role: Role; createdAt: string }
+export interface Company { id: number; name: string; email: string; website?: string; industry: string; size: string; description?: string; address?: string; city: string; state: string; phone?: string; isApproved: boolean; role: Role; createdAt: string }
+export interface Student { id: number; firstName: string; lastName: string; email: string; rollNumber: string; stream: string; graduationYear: number; cgpa: number; phone: string; collegeId?: number; collegeName?: string; resumeUrl?: string; skills: string[]; isEmailVerified: boolean; role: Role; createdAt: string }

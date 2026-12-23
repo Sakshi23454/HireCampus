@@ -1,0 +1,3 @@
+export interface Salary { min: number; max: number; currency: string }
+export interface Job { id: number; companyId: number; companyName: string; title: string; description: string; requirements: string[]; skills: string[]; location: string; jobType: string; salary: Salary; allowedCollegeIds: number[]; allowedStreams: string[]; minCGPA: number; applicationDeadline: string; isActive: boolean; createdAt: string }
+export interface Application { id: number; jobId: number; jobTitle: string; studentId: number; studentName: string; studentEmail: string; companyName: string; status: 'applied'|'shortlisted'|'rejected'|'hired'; coverLetter?: string; appliedAt: string; statusUpdatedAt: string; createdAt: string }

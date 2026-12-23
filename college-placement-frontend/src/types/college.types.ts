@@ -1,0 +1,2 @@
+export interface CollegeProfile { id: number; name: string; email: string; address: string; city: string; state: string; phone: string; establishedYear: number; role: string; createdAt: string }
+export interface CollegePlacement { studentId: number; studentName: string; studentEmail: string; rollNumber: string; stream: string; graduationYear: number; cgpa: number; companyName: string; jobTitle: string; status: string; appliedAt: string }
