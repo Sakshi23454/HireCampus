@@ -22,9 +22,66 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.055), transparent 24rem),
+    hsl(var(--background));
+}
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
+button, a, input, textarea, select { transition-property: color, background-color, border-color, box-shadow, transform, opacity; transition-duration: 180ms; }
+a { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.18);
+  outline-offset: 2px;
+}
+::selection { background: rgba(37, 99, 235, 0.18); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border: 3px solid transparent; border-radius: 999px; background-clip: padding-box; }
+
+/* Consistent card, table and form polish across every dashboard. */
+table { border-collapse: separate; border-spacing: 0; }
+table thead th {
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9) !important;
+  letter-spacing: 0.06em;
+}
+table tbody tr {
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+table tbody tr:hover { background: #f8fafc; }
+table tbody td { vertical-align: middle; }
+input[type="checkbox"] { accent-color: #2563eb; }
+input::placeholder, textarea::placeholder { color: #94a3b8; }
+select { cursor: pointer; }
+
+/* Dark-theme fallbacks for the existing hard-coded slate surfaces. */
+.dark body { background: hsl(var(--background)); }
+.dark aside,
+.dark main,
+.dark header,
+.dark table,
+.dark .bg-white,
+.dark [class*="bg-slate-50"],
+.dark [class*="bg-slate-100"] {
+  color: hsl(var(--foreground));
+}
+.dark .bg-white,
+.dark [class*="bg-slate-50"],
+.dark [class*="bg-slate-100"] { background-color: hsl(var(--card)) !important; }
+.dark .border-slate-200,
+.dark .border-slate-100,
+.dark [class*="border-[hsl(var(--border))]"] { border-color: hsl(var(--border)) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
 .dark {
   --background: 222 47% 8%;
   --foreground: 210 40% 98%;
